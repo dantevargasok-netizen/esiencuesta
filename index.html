@@ -2,1157 +2,227 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Semáforo de Vínculos · Encuesta ESI</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚦</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>Catálogo Stukickers | Se compra por WhatsApp</title>
+<link rel="icon" href="stukickersrojopng.png">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1575886034348581');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1575886034348581&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
-:root{
-  --bg-deep:#1B1329;
-  --bg-deep-2:#241A38;
-  --card:#2B2145;
-  --card-2:#382A55;
-  --coral:#FF6B6B;
-  --coral-dim:#5A2E30;
-  --gold:#FFC857;
-  --gold-dim:#5C4A24;
-  --teal:#4ECDC4;
-  --teal-dim:#1F4A46;
-  --ink:#F7F1E8;
-  --ink-muted:#C9BFE0;
-  --ink-faint:#8B7FA8;
-  --radius:22px;
-  --shadow:0 20px 50px rgba(10,6,20,.45);
-  --font-display:'Fraunces', serif;
-  --font-body:'Plus Jakarta Sans', sans-serif;
-}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 15% 10%, #2E2049 0%, transparent 45%),
-    radial-gradient(circle at 90% 80%, #24314A 0%, transparent 50%),
-    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
-  background-attachment:fixed;
-  color:var(--ink);
-  font-family:var(--font-body);
-  overflow-x:hidden;
-  -webkit-tap-highlight-color:transparent;
-}
-::selection{background:var(--gold);color:#241A38;}
-
-#app{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-start;
-  padding:24px 16px 60px;
-  position:relative;
-}
-
-.screen{
-  width:100%;
-  max-width:560px;
-  display:none;
-  flex-direction:column;
-  align-items:center;
-  animation:riseIn .6s cubic-bezier(.16,1,.3,1);
-}
-.screen.active{display:flex;}
-@keyframes riseIn{
-  from{opacity:0; transform:translateY(24px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-.blob{
-  position:fixed; border-radius:50%; filter:blur(60px); opacity:.35; z-index:0; pointer-events:none;
-  animation:float 14s ease-in-out infinite;
-}
-.blob1{width:280px;height:280px;background:var(--coral);top:-80px;left:-80px;}
-.blob2{width:320px;height:320px;background:var(--teal);bottom:-100px;right:-100px;animation-delay:-4s;}
-.blob3{width:200px;height:200px;background:var(--gold);top:40%;right:-60px;animation-delay:-8s;}
-@keyframes float{
-  0%,100%{transform:translate(0,0) scale(1);}
-  50%{transform:translate(20px,-30px) scale(1.08);}
-}
-
-.device-card{
-  background:var(--card);
-  border-radius:var(--radius);
-  padding:40px 28px;
-  text-align:center;
-  box-shadow:var(--shadow);
-  width:100%;
-  position:relative;
-  z-index:1;
-  border:1px solid rgba(255,255,255,.06);
-}
-.traffic-emoji{font-size:52px; display:block; margin-bottom:6px; animation:pulseIcon 2.4s ease-in-out infinite;}
-@keyframes pulseIcon{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-.device-card h1{
-  font-family:var(--font-display);
-  font-weight:600;
-  font-size:26px;
-  margin:8px 0 4px;
-}
-.device-card p{color:var(--ink-muted); font-size:15px; margin:0 0 28px;}
-.device-options{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
-.device-btn{
-  flex:1 1 140px;
-  background:var(--card-2);
-  border:2px solid transparent;
-  border-radius:18px;
-  padding:22px 12px;
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-weight:600;
-  font-size:15px;
-  cursor:pointer;
-  transition:transform .25s ease, border-color .25s ease, background .25s ease;
-  position:relative;
-}
-.device-btn .ico{font-size:34px; display:block; margin-bottom:8px;}
-.device-btn:hover{transform:translateY(-4px);}
-.device-btn.suggested{border-color:var(--teal); box-shadow:0 0 0 4px rgba(78,205,196,.15);}
-.device-btn.suggested::after{
-  content:"Sugerido";
-  position:absolute; top:-11px; left:50%; transform:translateX(-50%);
-  background:var(--teal); color:#0F332F; font-size:10.5px; font-weight:800;
-  padding:3px 10px; border-radius:20px; letter-spacing:.03em;
-}
-
-.portada{
-  background:var(--card);
-  border-radius:var(--radius);
-  padding:38px 26px;
-  text-align:center;
-  box-shadow:var(--shadow);
-  width:100%;
-  position:relative;
-  z-index:1;
-  border:1px solid rgba(255,255,255,.06);
-  overflow:hidden;
-}
-.semaforo-mini{display:flex; gap:10px; justify-content:center; margin-bottom:18px;}
-.dot{width:14px;height:14px;border-radius:50%;}
-.dot.red{background:var(--coral); box-shadow:0 0 14px var(--coral);}
-.dot.yellow{background:var(--gold); box-shadow:0 0 14px var(--gold); animation-delay:.2s;}
-.dot.green{background:var(--teal); box-shadow:0 0 14px var(--teal); animation-delay:.4s;}
-.dot{animation:blink 1.8s ease-in-out infinite;}
-@keyframes blink{0%,100%{opacity:.4;}50%{opacity:1;}}
-
-.eyebrow{
-  text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:700;
-  color:var(--gold); margin-bottom:10px;
-}
-.portada h1{
-  font-family:var(--font-display);
-  font-size:clamp(30px,7vw,42px);
-  font-weight:700;
-  line-height:1.05;
-  margin:0 0 10px;
-  background:linear-gradient(100deg, var(--ink) 30%, var(--teal) 80%);
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-}
-.portada .subtitle{
-  font-size:16px; color:var(--ink-muted); margin:0 0 26px; line-height:1.5;
-}
-.meta-box{
-  background:var(--bg-deep); border-radius:16px; padding:16px 18px; margin-bottom:26px;
-  text-align:left; font-size:14px; color:var(--ink-muted);
-  border:1px solid rgba(255,255,255,.05);
-}
-.meta-box strong{color:var(--ink); font-weight:700;}
-.meta-row{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed rgba(255,255,255,.08);}
-.meta-row:last-child{border-bottom:none;}
-
-.big-btn{
-  background:linear-gradient(120deg, var(--teal), #3AB3A9);
-  color:#0E2E2A; border:none; border-radius:16px; padding:17px 30px;
-  font-family:var(--font-body); font-weight:800; font-size:16px; cursor:pointer;
-  box-shadow:0 10px 26px rgba(78,205,196,.3);
-  transition:transform .2s ease, box-shadow .2s ease;
-  width:100%;
-}
-.big-btn:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(78,205,196,.4);}
-.big-btn:active{transform:translateY(1px) scale(.99);}
-.big-btn.secondary{
-  background:transparent; color:var(--ink); border:1.5px solid var(--ink-faint); box-shadow:none; margin-top:10px;
-}
-.small-note{font-size:12.5px; color:var(--ink-faint); margin-top:16px;}
-
-.survey-wrap{width:100%; position:relative; z-index:1;}
-.progress-track{
-  width:100%; height:8px; background:var(--card); border-radius:20px; overflow:hidden; margin-bottom:10px;
-  border:1px solid rgba(255,255,255,.05);
-}
-.progress-fill{
-  height:100%; border-radius:20px; width:0%;
-  background:linear-gradient(90deg, var(--coral), var(--gold), var(--teal));
-  transition:width .5s cubic-bezier(.16,1,.3,1);
-}
-.progress-label{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-faint); margin-bottom:20px;}
-
-.q-card{
-  background:var(--card); border-radius:var(--radius); padding:30px 24px; box-shadow:var(--shadow);
-  border:1px solid rgba(255,255,255,.06); width:100%;
-}
-.q-tag{
-  display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
-  padding:5px 12px; border-radius:20px; margin-bottom:14px;
-}
-.q-tag.tag-datos{background:var(--card-2); color:var(--ink-muted);}
-.q-tag.tag-saber{background:var(--gold-dim); color:var(--gold);}
-.q-tag.tag-vinculo{background:var(--coral-dim); color:var(--coral);}
-.q-tag.tag-voz{background:var(--teal-dim); color:var(--teal);}
-
-.q-text{
-  font-family:var(--font-display); font-size:clamp(19px,4.5vw,23px); font-weight:600; line-height:1.3; margin:0 0 22px;
-}
-.q-options{display:flex; flex-direction:column; gap:10px;}
-.opt-btn{
-  background:var(--bg-deep); border:1.5px solid rgba(255,255,255,.08); border-radius:14px;
-  padding:15px 16px; color:var(--ink); font-family:var(--font-body); font-size:15px; font-weight:600;
-  text-align:left; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px;
-  transition:all .18s ease;
-}
-.opt-btn:hover{border-color:var(--teal); background:#1F2E3D; transform:translateX(3px);}
-.opt-btn.selected{
-  border-color:var(--teal); background:var(--teal-dim); color:var(--teal);
-  animation:pop .3s ease;
-}
-.opt-btn .check{
-  width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex:none;
-  display:flex; align-items:center; justify-content:center; font-size:12px;
-}
-@keyframes pop{0%{transform:scale(.96);}60%{transform:scale(1.02);}100%{transform:scale(1);}}
-
-.q-text-input{
-  width:100%; background:var(--bg-deep); border:1.5px solid rgba(255,255,255,.08); border-radius:14px;
-  padding:14px 16px; color:var(--ink); font-family:var(--font-body); font-size:15px; resize:vertical; min-height:90px;
-}
-.q-text-input:focus{outline:none; border-color:var(--teal);}
-
-.q-nav{display:flex; gap:10px; margin-top:22px;}
-.nav-btn{
-  flex:1; padding:14px; border-radius:14px; border:none; font-weight:700; font-family:var(--font-body); font-size:14.5px; cursor:pointer;
-  transition:opacity .2s ease, transform .2s ease;
-}
-.nav-btn.back{background:var(--card-2); color:var(--ink-muted);}
-.nav-btn.next{background:linear-gradient(120deg, var(--gold), #E0A93E); color:#3A2A05;}
-.nav-btn:disabled{opacity:.35; cursor:not-allowed;}
-.nav-btn:not(:disabled):active{transform:scale(.97);}
-
-.results-wrap{width:100%; position:relative; z-index:1;}
-.result-head{text-align:center; margin-bottom:22px;}
-.result-head h2{font-family:var(--font-display); font-size:26px; margin:6px 0 4px;}
-.result-head p{color:var(--ink-muted); font-size:14px; margin:0;}
-
-.chart-card{
-  background:var(--card); border-radius:18px; padding:20px 18px 10px; margin-bottom:16px;
-  border:1px solid rgba(255,255,255,.06);
-}
-.chart-card h3{font-family:var(--font-body); font-size:14.5px; font-weight:700; margin:0 0 12px; color:var(--ink); flex:1;}
-.chart-card .chart-box{position:relative; height:240px;}
-.chart-note{font-size:11.5px; color:var(--ink-faint); text-align:center; margin:14px 0 4px;}
-.chart-card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:2px;}
-.toggle-view-btn{
-  background:var(--bg-deep); border:1px solid rgba(255,255,255,.1); color:var(--ink-muted);
-  font-family:var(--font-body); font-size:11px; font-weight:700; padding:6px 12px; border-radius:20px;
-  cursor:pointer; flex:none; transition:all .18s ease; white-space:nowrap;
-}
-.toggle-view-btn:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-1px);}
-.toggle-view-btn:active{transform:scale(.95);}
-
-.final-card{
-  background:var(--card); border-radius:var(--radius); padding:40px 26px; text-align:center;
-  box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.06); width:100%; position:relative; z-index:1; overflow:hidden;
-}
-.gauge-wrap{position:relative; width:220px; height:130px; margin:0 auto 14px;}
-.final-emoji{font-size:44px; margin-bottom:6px;}
-.final-card h2{font-family:var(--font-display); font-size:24px; margin:6px 0 14px;}
-.final-phrase{
-  font-family:var(--font-display); font-style:italic; font-size:19px; line-height:1.5; color:var(--ink);
-  padding:0 4px; margin-bottom:22px;
-}
-.resource-box{
-  background:var(--bg-deep); border-radius:14px; padding:14px 16px; font-size:13px; color:var(--ink-muted);
-  text-align:left; margin-bottom:20px; border:1px solid rgba(255,255,255,.05);
-}
-.resource-box b{color:var(--gold);}
-
-.confetti-piece{
-  position:fixed; top:-10px; width:9px; height:14px; z-index:50; pointer-events:none;
-  animation:fall linear forwards;
-}
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(540deg); opacity:.2;}
-}
-
-.admin-trigger{
-  position:fixed; bottom:14px; right:14px; z-index:40;
-  width:38px; height:38px; border-radius:50%; background:rgba(43,33,69,.7);
-  border:1px solid rgba(255,255,255,.1); color:var(--ink-faint); font-size:15px;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; backdrop-filter:blur(6px);
-}
-.modal-overlay{
-  position:fixed; inset:0; background:rgba(10,6,20,.72); z-index:100; display:none;
-  align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(4px);
-}
-.modal-overlay.active{display:flex;}
-.modal-box{
-  background:var(--card); border-radius:20px; padding:28px 24px; max-width:420px; width:100%;
-  border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); max-height:85vh; overflow-y:auto;
-}
-.modal-box h3{font-family:var(--font-display); margin:0 0 14px; font-size:20px;}
-.modal-box input[type=password], .modal-box input[type=text]{
-  width:100%; background:var(--bg-deep); border:1.5px solid rgba(255,255,255,.08); border-radius:12px;
-  padding:12px 14px; color:var(--ink); font-family:var(--font-body); font-size:15px; margin-bottom:12px;
-}
-.modal-box .err{color:var(--coral); font-size:13px; margin:-6px 0 12px; display:none;}
-.close-x{position:absolute; top:14px; right:16px; background:none; border:none; color:var(--ink-faint); font-size:20px; cursor:pointer;}
-.admin-wide{max-width:640px;}
-.admin-stats{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;}
-.stat-pill{background:var(--bg-deep); border-radius:12px; padding:10px 14px; flex:1; min-width:110px; text-align:center; border:1px solid rgba(255,255,255,.05);}
-.stat-pill b{display:block; font-size:20px; font-family:var(--font-display); color:var(--teal);}
-.stat-pill span{font-size:11px; color:var(--ink-faint);}
-.admin-table-wrap{overflow-x:auto; margin-top:14px; border-radius:12px; border:1px solid rgba(255,255,255,.06);}
-table.admin-table{width:100%; border-collapse:collapse; font-size:12.5px;}
-table.admin-table th, table.admin-table td{padding:8px 10px; text-align:left; border-bottom:1px solid rgba(255,255,255,.06); white-space:nowrap;}
-table.admin-table th{background:var(--bg-deep); color:var(--ink-muted); position:sticky; top:0;}
-.loader{display:flex; align-items:center; gap:8px; color:var(--ink-muted); font-size:13.5px; padding:10px 0;}
-.spinner{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--card-2); border-top-color:var(--teal); animation:spin .7s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-@media (min-width:700px){
-  body.device-desktop .screen{max-width:640px;}
-  body.device-desktop .device-btn{padding:30px 16px;}
-  body.device-desktop .portada{padding:52px 46px;}
-  body.device-desktop .q-card{padding:40px 42px;}
-}
+:root{--red:#f32636;--red2:#c9172a;--bg:#070707;--ease:cubic-bezier(.2,.8,.2,1);--display:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f5f5f5;font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body.has-bar{padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
+:focus-visible{outline:2px solid #ff6b75;outline-offset:3px}
+.wrap{width:min(860px,calc(100% - 28px));margin:auto}
+/* Encabezado */
+.top{position:sticky;top:0;z-index:30;background:#090909ee;backdrop-filter:blur(10px);border-bottom:1px solid #1f1f1f}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:8px 0}
+.ttl h1{margin:0;font:900 clamp(22px,5.6vw,34px)/1 var(--display);font-synthesis:none;text-transform:uppercase;letter-spacing:.5px}
+.ttl p{margin:3px 0 0;font-size:13px;font-weight:700;color:#ff6b75}
+.brand{display:flex;flex-shrink:0}.brand img{height:42px;width:auto;max-width:150px;object-fit:contain;display:block}
+.cmyk{display:flex;height:4px}.cmyk i{flex:1}.cmyk i:nth-child(1){background:#00aeef}.cmyk i:nth-child(2){background:#ec008c}.cmyk i:nth-child(3){background:#fff200}.cmyk i:nth-child(4){background:#f32636}
+.intro{margin:22px 0 16px;color:#b5b5b5;font-size:14px}
+/* Lista */
+.list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
+.pk{background:#101010;border:1px solid #272727;border-radius:16px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.pk.sel{border-color:var(--red);box-shadow:0 0 0 1px #f3263655}
+.pk-h{display:flex;gap:14px;align-items:center;width:100%;padding:12px;background:none;border:0;text-align:left}
+.pk-cover{width:96px;flex:none;border-radius:12px;overflow:hidden}
+.pk-t{flex:1;min-width:0}.pk-t strong{display:block;font-size:17px;line-height:1.2}.pk-t span{display:block;font-size:14px;color:#cfcfcf;margin-top:4px;font-weight:700}.pk-t small{display:block;font-size:12px;color:#8d8d8d;margin-top:2px}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;background:#1b1b1b;display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+.pk.open .chev{transform:rotate(180deg);background:var(--red)}
+.pk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}.pk.open .pk-body{grid-template-rows:1fr}
+.pk-in{overflow:hidden}.pk-in>div{padding:2px 14px 14px}
+.cnt{display:inline-block;background:#1c1c1c;border:1px solid #333;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px}
+.cnt b{font:900 26px/1 var(--display);font-synthesis:none;color:#fff;margin-right:6px}
+.pk-d{margin:12px 0;color:#bdbdbd;font-size:14px;line-height:1.55}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vph{height:100%;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:#9a9a9a;background:linear-gradient(135deg,#24090c,#111 55%,#292929);border:1px dashed #5a3236;border-radius:12px}
+.pk-act{display:flex;gap:10px;padding:0 12px 12px}
+.btn{position:relative;overflow:hidden;border:0;border-radius:11px;padding:13px 16px;font-weight:900;letter-spacing:.3px;background:var(--red);color:#fff;text-align:center;transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:#1b1b1b;border:1px solid #3a3a3a}
+.pk-act .btn{flex:1}.pk-act .pick{flex:none;display:flex;align-items:center;gap:8px;padding:13px 14px}
+.pick i{width:20px;height:20px;border-radius:6px;border:2px solid #666;display:grid;place-items:center;font-style:normal;font-size:14px;line-height:1;transition:background .2s,border-color .2s}
+.pick[aria-pressed=true]{border-color:var(--red)}.pick[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
+.pick.pop i{animation:pop .35s var(--ease)}
+@media(hover:hover){.btn:hover{background:var(--red2)}.btn.ghost:hover{background:#242424}.pk:hover{border-color:#3d3d3d}}
+/* Barra de compra */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0c0c0cf2;backdrop-filter:blur(10px);border-top:1px solid #333;padding:10px 0 calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.cartbar.show{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.cb{display:flex;align-items:center;gap:10px}.cb>div{flex:1;min-width:0}.cb b{display:block;font-size:15px}.cb span{font-size:13px;color:#bbb}
+.cb .btn{padding:13px 14px;font-size:14px}.cb .clr{padding:13px 12px;font-size:13px}
+/* Redes */
+.redes{padding:44px 0 8px;text-align:center}.redes h2{margin:0;font:900 clamp(26px,5vw,36px)/1 var(--display);font-synthesis:none;text-transform:uppercase}.redes p{color:#999;font-size:14px;margin:6px 0 0}
+.rs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.rs a{display:flex;align-items:center;gap:9px;border:1px solid #303030;background:#111;border-radius:99px;padding:12px 18px;font-weight:800;font-size:13px;color:#fff;text-decoration:none;transition:border-color .2s,transform .15s}
+.rs a:active{transform:scale(.96)}.rs svg{color:var(--red)}@media(hover:hover){.rs a:hover{border-color:var(--red)}}
+footer{margin-top:40px;border-top:1px solid #1f1f1f;padding:22px 0 30px;color:#737373;font-size:12px;text-align:center}
+/* Pack: portada */
+.art{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#191919}
+.art.red{background:radial-gradient(ellipse at 50% 20%,#7a232b,#241013 52%,#101010 82%)}.art.white{background:radial-gradient(ellipse at 50% 20%,#4c4c4c,#202020 50%,#101010 84%)}.art.black{background:radial-gradient(ellipse at 50% 20%,#333,#171717 50%,#0b0b0b 82%)}
+.art-label{position:relative;z-index:1;text-align:center;padding:0 6px;font-weight:900;font-size:13px;line-height:.98;text-transform:uppercase;text-shadow:0 2px 10px #000}
+.art>img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover}
+.toasts{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:80;width:min(92vw,360px);display:grid;gap:8px;pointer-events:none}
+.toast{background:#1c1c1c;border:1px solid #3a3a3a;border-left:3px solid var(--red);border-radius:11px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:0 10px 30px #000a;animation:toastIn .3s var(--ease);transition:opacity .3s}.toast.out{opacity:0}
+.js [data-reveal]{opacity:0}.js [data-reveal].in{opacity:1;animation:rise .5s var(--ease) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes pop{40%{transform:scale(1.35)}}@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:380px){.pk-cover{width:78px}.pk-act .pick span{display:none}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1}}
 </style>
 </head>
 <body>
-
-<div class="blob blob1"></div>
-<div class="blob blob2"></div>
-<div class="blob blob3"></div>
-
-<div id="app">
-
-  <section class="screen active" id="screen-device">
-    <div class="device-card">
-      <span class="traffic-emoji">🚦</span>
-      <h1>¿Desde dónde nos visitás?</h1>
-      <p>Así acomodamos la pantalla a tu medida.</p>
-      <div class="device-options">
-        <button class="device-btn" id="btn-mobile" onclick="selectDevice('mobile')">
-          <span class="ico">📱</span>Celular
-        </button>
-        <button class="device-btn" id="btn-desktop" onclick="selectDevice('desktop')">
-          <span class="ico">💻</span>Compu
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-already">
-    <div class="portada">
-      <span class="traffic-emoji">✅</span>
-      <h1>¡Ya respondiste esta encuesta!</h1>
-      <p class="subtitle">Gracias por tu tiempo. Cada persona puede completarla una sola vez desde este dispositivo.</p>
-      <div class="resource-box" style="text-align:left;">
-        <b>¿Necesitás hablar con alguien?</b><br>
-        Línea 144 (violencia de género, las 24 hs) · Un/a docente, preceptor/a o adulto de confianza también puede ayudarte a buscar información y acompañamiento.
-      </div>
-      <p class="small-note">Si necesitás volver a completarla (por ejemplo, para una demostración), pedile a quien administra la encuesta que la habilite desde el panel docente.</p>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-intro">
-    <div class="portada">
-      <div class="semaforo-mini">
-        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      </div>
-      <div class="eyebrow" id="tema-eyebrow">Educación Sexual Integral</div>
-      <h1 id="titulo-portada">Semáforo de Vínculos</h1>
-      <p class="subtitle" id="subtitulo-portada">Consentimiento y relaciones sanas</p>
-      <div class="meta-box">
-        <div class="meta-row"><span>Creado por</span><strong id="meta-autores">—</strong></div>
-        <div class="meta-row"><span>Curso</span><strong id="meta-curso">—</strong></div>
-        <div class="meta-row"><span>Duración</span><strong>≈ 3 minutos</strong></div>
-      </div>
-      <button class="big-btn" onclick="startSurvey()">Empezar la encuesta →</button>
-      <p class="small-note">Es anónima. Tus respuestas nos ayudan a pensar mejor este tema en la escuela.</p>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-survey">
-    <div class="survey-wrap">
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="progress-label"><span id="progress-text">Pregunta 1 de 15</span><span id="progress-pct">0%</span></div>
-      <div class="q-card" id="q-card"></div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-results">
-    <div class="results-wrap">
-      <div class="result-head">
-        <span style="font-size:38px;">📊</span>
-        <h2>Así respondió el grupo</h2>
-        <p id="results-subtitle">Cargando respuestas...</p>
-      </div>
-      <div id="results-error" style="display:none; background:var(--coral-dim); color:var(--coral); border-radius:12px; padding:12px 14px; font-size:13px; margin-bottom:16px;"></div>
-      <div id="charts-container"></div>
-      <button class="big-btn" onclick="goFinal()">Ver mi mensaje final →</button>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-final">
-    <div class="final-card" id="final-card">
-      <div class="gauge-wrap"><canvas id="gauge-canvas" width="220" height="130"></canvas></div>
-      <div class="final-emoji" id="final-emoji">🌱</div>
-      <h2>Tu mensaje</h2>
-      <p class="final-phrase" id="final-phrase">...</p>
-      <div class="resource-box">
-        <b>¿Necesitás hablar con alguien?</b><br>
-        Línea 144 (violencia de género, las 24 hs) · Un/a docente, preceptor/a o adulto de confianza también puede ayudarte a buscar información y acompañamiento.
-      </div>
-      <p class="small-note">✅ Tu respuesta ya fue registrada. ¡Gracias por participar!</p>
-    </div>
-  </section>
-
-</div>
-
-<div class="admin-trigger" onclick="openAdminLogin()" title="Panel docente">🔒</div>
-
-<div class="modal-overlay" id="admin-login-modal">
-  <div class="modal-box" style="position:relative;">
-    <button class="close-x" onclick="closeModal('admin-login-modal')">✕</button>
-    <h3>🔒 Panel docente</h3>
-    <input type="password" id="admin-pass-input" placeholder="Contraseña">
-    <p class="err" id="admin-err">Contraseña incorrecta.</p>
-    <button class="big-btn" onclick="tryAdminLogin()">Ingresar</button>
+<header class="top">
+  <div class="wrap bar">
+    <div class="ttl"><h1>CATALOGO STUKICKERS</h1><p>(se compra por WhatsApp)</p></div>
+    <a class="brand" id="brandSlot" href="#redes" aria-label="Ir a nuestras redes"></a>
   </div>
-</div>
+  <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</header>
 
-<div class="modal-overlay" id="admin-panel-modal">
-  <div class="modal-box admin-wide" style="position:relative;">
-    <button class="close-x" onclick="closeModal('admin-panel-modal')">✕</button>
-    <h3>📋 Respuestas recibidas</h3>
-    <div class="admin-stats" id="admin-stats"></div>
-    <div id="admin-cloud-warning" style="display:none; color:var(--coral); font-size:12.5px; margin:6px 0 10px;"></div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-      <button class="nav-btn back" onclick="exportCSV()">⬇ Descargar CSV</button>
-      <button class="nav-btn back" onclick="adminAllowResubmit()">🔄 Responder de nuevo (este dispositivo)</button>
-    </div>
-    <div class="loader" id="admin-loader"><div class="spinner"></div> Cargando datos de Firebase...</div>
-    <div class="admin-table-wrap" id="admin-table-wrap" style="display:none;">
-      <table class="admin-table" id="admin-table"></table>
-    </div>
-    <details style="margin-top:18px;">
-      <summary style="cursor:pointer; color:var(--ink-muted); font-size:13px; font-weight:700;">🛠 Registro de errores</summary>
-      <div id="admin-error-log" style="margin-top:10px; font-size:12px; color:var(--ink-muted); max-height:200px; overflow-y:auto;"></div>
-      <button class="nav-btn back" style="margin-top:10px; font-size:12px; padding:8px;" onclick="clearErrorLog()">Limpiar registro</button>
-    </details>
-  </div>
-</div>
+<main class="wrap">
+  <p class="intro">Tocá un pack para ver cuántos diseños tiene, su descripción y el video. Podés comprar uno con “Comprar ahora” o elegir varios y mandarlos juntos por WhatsApp.</p>
+  <ul class="list" id="list"></ul>
+</main>
+
+<section class="redes" id="redes"><div class="wrap"><h2>Seguinos en nuestras redes</h2><p>Mirá más diseños, novedades y escribinos cuando quieras.</p><div class="rs" id="redesList"></div></div></section>
+<footer><div class="wrap">© Stukickers · Packs digitales de diseños PNG · Usamos herramientas de medición (como Meta Pixel) para mejorar la tienda y nuestros anuncios.</div></footer>
+
+<div class="cartbar" id="cartbar" aria-live="polite"><div class="wrap cb">
+  <div><b id="cbN">0 packs</b><span id="cbT"></span></div>
+  <button class="btn ghost clr" id="cbClear">Vaciar</button>
+  <button class="btn" id="cbBuy">COMPRAR POR WHATSAPP</button>
+</div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
-const CONFIG = {
-  autores: "Tomas Vargas, Morena Behrendt, Emanuel Eiring, Gabriel Britos",
-  curso: "5° 2ª",
-  tema: "Educación Sexual Integral",
-  tituloPortada: "Semáforo de Vínculos",
-  subtituloPortada: "Consentimiento y relaciones sanas",
-  adminPassword: "esiencuesta2026",
-
-  firebaseConfig: {
-    apiKey: "AIzaSyAJyjMSazQMaM_vIz4YFQjXGEUZtEOr7t8",
-    authDomain: "esiencuesta.firebaseapp.com",
-    projectId: "esiencuesta",
-    storageBucket: "esiencuesta.firebasestorage.app",
-    messagingSenderId: "223601916290",
-    appId: "1:223601916290:web:7f67fecff3c48e395df79b"
-  },
-  firestoreCollection: "respuestas_esi_consentimiento"
+const CONFIG={
+  whatsapp:'5491164803498', // WhatsApp en formato internacional, sin + ni espacios
+  logo:'stukickersrojopng.png' // archivo del logo (junto a este HTML), URL o vacío
 };
 
-document.getElementById('meta-autores').textContent = CONFIG.autores;
-document.getElementById('meta-curso').textContent = CONFIG.curso;
-document.getElementById('tema-eyebrow').textContent = CONFIG.tema;
-document.getElementById('titulo-portada').textContent = CONFIG.tituloPortada;
-document.getElementById('subtitulo-portada').textContent = CONFIG.subtituloPortada;
-
-/* =====================================================================
-   REGISTRO DE ERRORES — para poder ver en el panel de admin qué falló
-   ===================================================================== */
-function logError(context, err){
-  try{
-    const log = JSON.parse(localStorage.getItem('esi_error_log')||'[]');
-    const message = (err && err.message) ? err.message : String(err);
-    log.push({ ts:new Date().toISOString(), context, message });
-    while(log.length>50) log.shift();
-    localStorage.setItem('esi_error_log', JSON.stringify(log));
-  }catch(e){ /* si ni siquiera esto funciona, no hay mucho más para hacer */ }
-}
-window.addEventListener('error', e=>{ logError('error global', e.error || e.message || 'Error desconocido'); });
-window.addEventListener('unhandledrejection', e=>{ logError('promesa sin resolver', e.reason); });
-
-let db = null;
-let firebaseReady = false;
-let firebaseInitError = null;
-try{
-  if(typeof firebase === 'undefined'){
-    throw new Error('El SDK de Firebase no se cargó (¿CDN bloqueado por un adblocker o sin conexión?)');
-  }
-  if(CONFIG.firebaseConfig.apiKey === "TU_API_KEY"){
-    throw new Error('Todavía no configuraste firebaseConfig con los datos reales de tu proyecto de Firebase.');
-  }
-  firebase.initializeApp(CONFIG.firebaseConfig);
-  db = firebase.firestore();
-  firebaseReady = true;
-}catch(e){
-  firebaseInitError = e;
-  logError('firebase-init', e);
-  console.warn("Firebase no inicializado:", e);
-}
-
-const QUESTIONS = [
-  { id:"edad", tag:"Datos", type:"single", text:"¿Qué edad tenés?",
-    options:[{l:"13 o menos"},{l:"14 - 15"},{l:"16 - 17"},{l:"18 o más"}] },
-  { id:"curso", tag:"Datos", type:"single", text:"¿A qué año vas?",
-    options:[{l:"1°"},{l:"2°"},{l:"3°"},{l:"4°"},{l:"5°"},{l:"6°"}] },
-  { id:"genero", tag:"Datos", type:"single", text:"¿Con qué género te identificás?",
-    options:[{l:"Femenino"},{l:"Masculino"},{l:"No binario"},{l:"Prefiero no decirlo"}] },
-  { id:"sabe_consentimiento", tag:"Saber", type:"single", text:"¿Sabés qué significa \"consentimiento\" en una relación?",
-    options:[{l:"Sí",score:1},{l:"Más o menos",score:.5},{l:"No",score:0}] },
-  { id:"retractar", tag:"Saber", type:"single", text:"¿Creés que el consentimiento se puede retractar en cualquier momento, incluso durante algo que ya empezó?",
-    options:[{l:"Sí",score:1},{l:"No sé",score:.5},{l:"No",score:0}] },
-  { id:"silencio", tag:"Saber", type:"single", text:"¿El silencio o la falta de un \"no\" significa que hay consentimiento?",
-    options:[{l:"No",score:1},{l:"Depende",score:.5},{l:"Sí",score:0}] },
-  { id:"se_habla", tag:"Saber", type:"single", text:"¿Se habló de este tema en tu salón alguna vez?",
-    options:[{l:"Mucho"},{l:"Poco"},{l:"Nada"}] },
-  { id:"senales_toxicas", tag:"Vínculo", type:"multi", text:"¿Cuáles considerás señales de una relación tóxica? (elegí todas las que apliquen)",
-    options:[{l:"Que te obligue a preguntarle si podés salir a cualquier lugar"},{l:"Tener tus cuentas de Instagram"},{l:"Aislar de amigos/as"},{l:"Controlar la vestimenta"},{l:"Ninguna de las anteriores"}] },
-  { id:"vivio_control", tag:"Vínculo", type:"single", text:"¿Alguna vez viviste o viste en tu entorno una situación de control o \"toxicidad\" en una pareja?",
-    options:[{l:"Sí"},{l:"No"},{l:"Prefiero no responder"}] },
-  { id:"celos_amor", tag:"Vínculo", type:"single", text:"Los celos, ¿son una prueba de amor?",
-    options:[{l:"No",score:1},{l:"A veces",score:.5},{l:"Sí",score:0}] },
-  { id:"identificar_dano", tag:"Vínculo", type:"single", text:"¿Sabrías identificar cuándo una relación te hace mal?",
-    options:[{l:"Sí, siempre",score:1},{l:"A veces",score:.5},{l:"No sabría",score:0}] },
-  { id:"mas_esi", tag:"Voz", type:"single", text:"¿Te gustaría que se hable más de esto en la escuela?",
-    options:[{l:"Sí"},{l:"No"},{l:"Me da igual"}] },
-  { id:"donde_aprendio", tag:"Voz", type:"multi", text:"¿Dónde aprendiste más sobre estos temas?",
-    options:[{l:"Familia"},{l:"Escuela"},{l:"Redes sociales"},{l:"Amigos/as"},{l:"No aprendí"}] },
-  { id:"a_quien_ayuda", tag:"Voz", type:"single", text:"¿A quién le pedirías ayuda si vivís una situación de este tipo?",
-    options:[{l:"Familia"},{l:"Amigos/as"},{l:"Un/a docente"},{l:"Un/a profesional"},{l:"A nadie"}] },
-  { id:"que_cambiarias", tag:"Voz", type:"text", text:"¿Qué cambiarías en cómo se habla del tema en tu escuela? (opcional)" }
+const SOCIALS=[
+  {name:'WhatsApp',type:'whatsapp',url:'auto'},
+  {name:'Instagram',type:'instagram',url:'https://instagram.com/stukickers.ar'},
+  {name:'TikTok',type:'tiktok',url:'https://www.tiktok.com/@stukickers'},
+  {name:'Facebook',type:'facebook',url:'https://www.facebook.com/profile.php?id=61585202143524&locale=es_LA'},
+  {name:'YouTube',type:'youtube',url:''},
+  {name:'X',type:'x',url:''},
 ];
 
-const TAG_CLASS = { "Datos":"tag-datos", "Saber":"tag-saber", "Vínculo":"tag-vinculo", "Voz":"tag-voz" };
-
-let state = { device:null, qIndex:0, answers:{}, submitted:false, resultsData:null };
-
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-let actx;
-function audioCtx(){ if(!actx){ actx = new (window.AudioContext||window.webkitAudioContext)(); } return actx; }
-function tone(freq, dur, type, gain){
-  try{
-    const ctx = audioCtx();
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type||'sine';
-    osc.frequency.value = freq;
-    g.gain.value = gain||0.06;
-    osc.connect(g); g.connect(ctx.destination);
-    osc.start();
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-    osc.stop(ctx.currentTime + dur);
-  }catch(e){}
-}
-function playClick(){ tone(520,0.09,'triangle',0.05); }
-function playSelect(){ tone(700,0.12,'sine',0.06); setTimeout(()=>tone(920,0.14,'sine',0.05),70); }
-function playSuccess(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.28,'sine',0.055),i*110)); }
-function playWhoosh(){ tone(180,0.25,'sawtooth',0.03); }
-
-(function detectDevice(){
-  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-  const narrow = window.innerWidth < 820;
-  const suggested = (isTouch && narrow) ? 'mobile' : 'desktop';
-  document.getElementById(suggested === 'mobile' ? 'btn-mobile':'btn-desktop').classList.add('suggested');
-})();
-
-/* =====================================================================
-   BLOQUEO DE UNA SOLA RESPUESTA POR DISPOSITIVO
-   ===================================================================== */
-function hasAlreadySubmitted(){
-  try{
-    return JSON.parse(localStorage.getItem('esi_submitted')||'null')?.done === true;
-  }catch(e){ return false; }
-}
-function markAsSubmitted(){
-  localStorage.setItem('esi_submitted', JSON.stringify({ done:true, ts:new Date().toISOString() }));
-}
-(function checkAlreadySubmitted(){
-  if(hasAlreadySubmitted()){
-    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-    document.getElementById('screen-already').classList.add('active');
-  }
-})();
-
-function selectDevice(d){
-  playClick();
-  state.device = d;
-  document.body.classList.remove('device-mobile','device-desktop');
-  document.body.classList.add('device-'+d);
-  show('screen-intro');
-}
-
-function startSurvey(){
-  playWhoosh();
-  state.qIndex = 0;
-  show('screen-survey');
-  renderQuestion();
-}
-
-function renderQuestion(){
-  const q = QUESTIONS[state.qIndex];
-  const total = QUESTIONS.length;
-  const pct = Math.round((state.qIndex/total)*100);
-  document.getElementById('progress-fill').style.width = pct+"%";
-  document.getElementById('progress-text').textContent = `Pregunta ${state.qIndex+1} de ${total}`;
-  document.getElementById('progress-pct').textContent = pct+"%";
-
-  const card = document.getElementById('q-card');
-  let html = `<span class="q-tag ${TAG_CLASS[q.tag]}">${q.tag}</span><p class="q-text">${q.text}</p>`;
-
-  if(q.type === 'text'){
-    const val = state.answers[q.id]?.value || '';
-    html += `<textarea class="q-text-input" id="text-input" placeholder="Escribí tu respuesta acá...">${val}</textarea>`;
-  } else {
-    html += `<div class="q-options" id="opts-wrap">`;
-    q.options.forEach((o,i)=>{
-      const selected = q.type==='multi'
-        ? (state.answers[q.id]?.value||[]).includes(o.l)
-        : state.answers[q.id]?.value === o.l;
-      html += `<button type="button" class="opt-btn ${selected?'selected':''}" data-i="${i}" onclick="selectOption('${q.id}','${q.type}',${i})">
-        <span>${o.l}</span><span class="check">${selected?'✓':''}</span>
-      </button>`;
-    });
-    html += `</div>`;
-  }
-
-  html += `<div class="q-nav">
-    <button class="nav-btn back" onclick="prevQuestion()" ${state.qIndex===0?'disabled':''}>← Atrás</button>
-    <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">${state.qIndex===total-1?'Terminar →':'Siguiente →'}</button>
-  </div>`;
-
-  card.innerHTML = html;
-  updateNextButtonState();
-}
-
-function selectOption(qid, type, idx){
-  playSelect();
-  const q = QUESTIONS.find(x=>x.id===qid);
-  const opt = q.options[idx];
-  if(type === 'multi'){
-    if(!state.answers[qid]) state.answers[qid] = {value:[]};
-    const arr = state.answers[qid].value;
-    const pos = arr.indexOf(opt.l);
-    if(pos>-1) arr.splice(pos,1); else arr.push(opt.l);
-  } else {
-    state.answers[qid] = {value:opt.l, score: opt.score};
-  }
-  renderQuestion();
-}
-
-function updateNextButtonState(){
-  const q = QUESTIONS[state.qIndex];
-  const btn = document.getElementById('next-btn');
-  if(q.type === 'text'){ btn.disabled = false; return; }
-  const ans = state.answers[q.id];
-  const answered = q.type==='multi' ? (ans && ans.value.length>0) : (ans && ans.value);
-  btn.disabled = !answered;
-}
-
-function prevQuestion(){
-  playClick();
-  if(state.qIndex>0){ state.qIndex--; renderQuestion(); }
-}
-
-function nextQuestion(){
-  const q = QUESTIONS[state.qIndex];
-  if(q.type === 'text'){
-    const val = document.getElementById('text-input').value.trim();
-    state.answers[q.id] = {value: val};
-  }
-  playClick();
-  if(state.qIndex < QUESTIONS.length-1){
-    state.qIndex++;
-    renderQuestion();
-  } else {
-    finishSurvey();
-  }
-}
-
-async function finishSurvey(){
-  playSuccess();
-  const payload = { timestamp: new Date().toISOString() };
-  QUESTIONS.forEach(q=>{ payload[q.id] = state.answers[q.id]?.value ?? null; });
-
-  const local = JSON.parse(localStorage.getItem('esi_respuestas_local')||'[]');
-  local.push(payload);
-  localStorage.setItem('esi_respuestas_local', JSON.stringify(local));
-
-  let savedToCloud = false;
-  if(firebaseReady && db){
-    try{
-      await db.collection(CONFIG.firestoreCollection).add(payload);
-      savedToCloud = true;
-    }catch(e){
-      logError('firestore-write', e);
-      console.warn("No se pudo guardar en Firebase (revisá las reglas de Firestore):", e);
-    }
-  } else if(firebaseInitError){
-    logError('firestore-write (firebase no disponible)', firebaseInitError);
-  }
-  console.log(savedToCloud ? "Respuesta guardada en Firebase." : "Respuesta guardada solo en este navegador (localStorage).");
-
-  markAsSubmitted();
-  await loadAggregateResults();
-  show('screen-results');
-  renderAllCharts();
-}
-
-function mergeWithLocalBackup(cloudData){
-  const local = JSON.parse(localStorage.getItem('esi_respuestas_local')||'[]');
-  if(cloudData.length === 0) return local;
-  const seen = new Set(cloudData.map(r=>r.timestamp));
-  const extra = local.filter(r=>!seen.has(r.timestamp));
-  return cloudData.concat(extra);
-}
-
-async function loadAggregateResults(){
-  let cloud = [];
-  const errBox = document.getElementById('results-error');
-  errBox.style.display = 'none';
-  if(firebaseReady && db){
-    try{
-      const snap = await db.collection(CONFIG.firestoreCollection).get();
-      snap.forEach(doc=>cloud.push(doc.data()));
-    }catch(e){
-      logError('firestore-read', e);
-      console.warn("No se pudo leer Firebase (revisá las reglas de Firestore):", e);
-      errBox.style.display = 'block';
-      errBox.textContent = '⚠ No se pudieron cargar los datos de Firebase (' + (e.message||e) + '). Mostrando solo tu respuesta y las guardadas en este navegador.';
-    }
-  } else if(firebaseInitError){
-    errBox.style.display = 'block';
-    errBox.textContent = '⚠ Firebase no está conectado (' + firebaseInitError.message + '). Mostrando solo las respuestas guardadas en este navegador.';
-  }
-  const all = mergeWithLocalBackup(cloud);
-  state.resultsData = all;
-  document.getElementById('results-subtitle').textContent =
-    all.length > 1 ? `Basado en ${all.length} respuestas` : `Sos la primera persona en responder — ¡gracias!`;
-}
-
-const PALETTE = ['#FF6B6B','#FFC857','#4ECDC4','#B79CED','#7FB2E5','#F79FB0'];
-const chartInstances = [];
-const chartViewState = {};
-
-function countAnswers(q, data){
-  const counts = {};
-  q.options.forEach(o=>counts[o.l]=0);
-  data.forEach(row=>{
-    const val = row[q.id];
-    if(val==null) return;
-    if(Array.isArray(val)){ val.forEach(v=>{ if(counts[v]!=null) counts[v]++; }); }
-    else if(counts[val]!=null){ counts[val]++; }
-  });
-  return counts;
-}
-
-function buildChartConfig(q, counts, viewType, totalAnswered){
-  const labels = Object.keys(counts);
-  const values = Object.values(counts);
-  const isDoughnut = viewType === 'doughnut';
-
-  return {
-    type: isDoughnut ? 'doughnut' : 'bar',
-    data:{
-      labels,
-      datasets:[{
-        data:values,
-        backgroundColor:PALETTE,
-        hoverBackgroundColor:PALETTE.map(c=>c+'DD'),
-        borderWidth:isDoughnut?3:0,
-        borderColor:'#2B2145',
-        borderRadius: isDoughnut?0:10,
-        hoverOffset: isDoughnut?10:0,
-        borderSkipped:false
-      }]
-    },
-    plugins:[ChartDataLabels],
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      indexAxis: (!isDoughnut && q.type==='multi') ? 'y' : 'x',
-      animation:{ duration:900, easing:'easeOutQuart' },
-      cutout: isDoughnut ? '62%' : undefined,
-      interaction:{ mode:'nearest', intersect:true },
-      onHover:(evt,elements)=>{ evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
-      plugins:{
-        legend:{ display:isDoughnut, position:'bottom', labels:{color:'#C9BFE0', font:{size:11}, boxWidth:12, padding:12} },
-        tooltip:{
-          backgroundColor:'#1B1329', titleColor:'#F7F1E8', bodyColor:'#C9BFE0',
-          borderColor:'rgba(255,255,255,.1)', borderWidth:1, padding:10, cornerRadius:10,
-          callbacks:{ label:(ctx)=>{
-            const total = ctx.dataset.data.reduce((a,b)=>a+b,0) || 1;
-            const pct = Math.round(ctx.raw/total*100);
-            return ` ${ctx.label}: ${ctx.raw} (${pct}%)`;
-          }}
-        },
-        datalabels:{
-          color:'#F7F1E8', font:{weight:700, size:11},
-          formatter:(val,ctx)=>{
-            const total = ctx.dataset.data.reduce((a,b)=>a+b,0) || 1;
-            const pct = Math.round(val/total*100);
-            return val>0 ? pct+'%' : '';
-          },
-          anchor: isDoughnut?'center':(q.type==='multi'?'end':'center'),
-          align: isDoughnut?'center':(q.type==='multi'?'right':'top'),
-          offset: isDoughnut?0:4
-        }
-      },
-      scales: (!isDoughnut) ? (q.type==='multi' ? {
-        x:{ ticks:{color:'#C9BFE0', precision:0}, grid:{color:'rgba(255,255,255,.06)'} },
-        y:{ ticks:{color:'#C9BFE0', font:{size:11}}, grid:{display:false} }
-      } : {
-        x:{ ticks:{color:'#C9BFE0', font:{size:11}}, grid:{display:false} },
-        y:{ ticks:{color:'#C9BFE0', precision:0}, grid:{color:'rgba(255,255,255,.06)'} }
-      }) : {}
-    }
-  };
-}
-
-function renderAllCharts(){
-  const errBox = document.getElementById('results-error');
-  chartInstances.forEach(c=>c.destroy());
-  chartInstances.length = 0;
-  const container = document.getElementById('charts-container');
-  container.innerHTML = '';
-  const data = state.resultsData || [];
-
-  if(typeof Chart === 'undefined'){
-    const msg = 'La librería de gráficos (Chart.js) no se cargó. Puede ser un bloqueador de anuncios/scripts o falta de conexión al CDN.';
-    logError('chart-render', msg);
-    errBox.style.display = 'block';
-    errBox.textContent = '⚠ ' + msg;
-    return;
-  }
-
-  try{
-    QUESTIONS.forEach((q, qi)=>{
-      if(q.type === 'text') return;
-      const counts = countAnswers(q, data);
-      const defaultView = q.type==='multi' ? 'bar' : 'doughnut';
-      if(chartViewState[q.id] === undefined) chartViewState[q.id] = defaultView;
-
-      const card = document.createElement('div');
-      card.className = 'chart-card';
-      card.innerHTML = `
-        <div class="chart-card-head">
-          <h3>${q.text}</h3>
-          <button type="button" class="toggle-view-btn" data-qid="${q.id}">⇄ ${chartViewState[q.id]==='doughnut' ? 'ver barras' : 'ver dona'}</button>
-        </div>
-        <div class="chart-box"><canvas></canvas></div>`;
-      container.appendChild(card);
-      const ctx = card.querySelector('canvas').getContext('2d');
-
-      const inst = new Chart(ctx, buildChartConfig(q, counts, chartViewState[q.id]));
-      chartInstances.push(inst);
-
-      card.querySelector('.toggle-view-btn').addEventListener('click', (e)=>{
-        playClick();
-        chartViewState[q.id] = chartViewState[q.id] === 'doughnut' ? 'bar' : 'doughnut';
-        e.target.textContent = `⇄ ${chartViewState[q.id]==='doughnut' ? 'ver barras' : 'ver dona'}`;
-        inst.destroy();
-        const idx = chartInstances.indexOf(inst);
-        const newInst = new Chart(ctx, buildChartConfig(q, counts, chartViewState[q.id]));
-        chartInstances[idx] = newInst;
-      });
-    });
-  }catch(e){
-    logError('chart-render', e);
-    errBox.style.display = 'block';
-    errBox.textContent = '⚠ Hubo un error dibujando los gráficos: ' + (e.message||e) + '. Detalle en el panel de admin.';
-  }
-}
-
-function computeScore(){
-  const scored = QUESTIONS.filter(q=>q.options && q.options.some(o=>o.score!==undefined));
-  let total=0, max=0;
-  scored.forEach(q=>{
-    const ans = state.answers[q.id];
-    if(ans && ans.score !== undefined){ total += ans.score; max += 1; }
-    else { max += 1; }
-  });
-  return max>0 ? Math.round((total/max)*100) : 50;
-}
-
-const MESSAGE_BANDS = [
-  { min:0, max:19, emoji:"🌱", phrases:[
-    "Este es un gran punto de partida: cuanto más sepas sobre consentimiento y vínculos sanos, más herramientas vas a tener para cuidarte y cuidar a quienes te rodean.",
-    "Nadie nace sabiendo todo esto, se aprende, se conversa, se pregunta. Vos ya diste el primer paso al responder esta encuesta.",
-    "Informarte sobre estos temas es un acto de cuidado propio. Seguí buscando, preguntando y hablando con quienes confiás.",
-    "Hay mucho por descubrir todavía, y eso está bien. Cada conversación que tengas sobre este tema te va a sumar herramientas nuevas.",
-    "El primer paso para construir vínculos sanos es animarte a aprender sobre ellos, y vos ya lo diste hoy.",
-    "Todavía tenés mucho camino para recorrer en este tema, y ese camino se hace más fácil hablándolo con otros."
-  ]},
-  { min:20, max:39, emoji:"🌿", phrases:[
-    "Ya tenés algunas ideas claras sobre estos temas. Seguir profundizando te va a ayudar a reconocer mejor lo que te hace bien.",
-    "Vas por un buen camino. Hablar de esto con amigos, familia o docentes te va a sumar más herramientas todavía.",
-    "Tenés una base para seguir construyendo. Cada pregunta que te hacés sobre tus vínculos es un paso adelante.",
-    "Estás empezando a formarte una mirada propia sobre el consentimiento. Seguí nutriéndola con información y diálogo.",
-    "Lo que ya sabés es un buen cimiento. Sumá más información y vas a sentirte cada vez más segura/o en tus vínculos.",
-    "Vas construyendo tu propio criterio, y eso lleva tiempo. Seguí aprendiendo a tu ritmo."
-  ]},
-  { min:40, max:59, emoji:"🌤️", phrases:[
-    "Tenés una mirada equilibrada sobre estos temas. Seguir informándote te va a dar aún más claridad.",
-    "Vas entendiendo bastante bien de qué se trata el consentimiento y los vínculos sanos. ¡Seguí así!",
-    "Estás en un buen punto medio: sabés varias cosas importantes y todavía te queda espacio para seguir creciendo.",
-    "Tu mirada sobre los vínculos sanos ya tiene bases sólidas. Profundizarla te va a dar más seguridad todavía.",
-    "Vas entendiendo el tema con criterio propio. Seguí conversándolo, porque cada intercambio suma.",
-    "Tenés herramientas valiosas y espacio para seguir sumando más. Ese es un gran lugar desde donde seguir aprendiendo."
-  ]},
-  { min:60, max:79, emoji:"☀️", phrases:[
-    "Tenés una mirada bastante clara sobre el consentimiento y los vínculos sanos. Seguí compartiendo lo que sabés con quienes te rodean.",
-    "Vas muy bien encaminado/a. Tu criterio sobre estos temas ya es sólido, y seguir aprendiendo lo va a hacer todavía más fuerte.",
-    "Se nota que pensaste estos temas con cuidado. Seguí confiando en esa mirada crítica que estás construyendo.",
-    "Tenés una base sólida para reconocer vínculos sanos. Compartir lo que sabés también ayuda a otros a aprender.",
-    "Vas construyendo relaciones desde un lugar informado y consciente. Eso es un montón.",
-    "Tu forma de pensar el consentimiento y los vínculos ya es bastante madura. Seguí cultivándola."
-  ]},
-  { min:80, max:100, emoji:"🌟", phrases:[
-    "Tenés herramientas sólidas para reconocer y construir vínculos sanos. Compartir esa mirada con otros también es una forma de cuidar.",
-    "Tu criterio sobre consentimiento y vínculos sanos es muy claro. Sos un ejemplo de que esto se puede aprender y transmitir.",
-    "Pensás estos temas con mucha claridad. Seguí sosteniendo esa mirada, y animate a compartirla con quienes te rodean.",
-    "Tenés una comprensión muy sólida sobre el consentimiento y las relaciones sanas. Eso también te convierte en alguien con quien otros pueden hablar del tema.",
-    "Se nota que reflexionaste mucho sobre esto. Esa mirada crítica y cuidadosa vale muchísimo para vos y para tu entorno.",
-    "Tenés bases muy firmes en este tema. Seguí construyendo vínculos desde el respeto y el diálogo, como venís haciendo."
-  ]}
+/* Packs: mismos datos que la tienda. cover = imagen de portada, video = link (YouTube, Vimeo, Drive o .mp4). */
+const packs=[
+ {id:1,code:'RN',name:'Rock Nacional',category:'Música',price:5000,count:'+130 diseños',desc:'Clásicos del rock argentino en PNG.',style:'red',art:'ROCK<br>NACIONAL',tag:'Más elegido',detail:'Un pack para quienes quieren llevar la cultura del rock argentino a sus diseños y prendas.',video:'https://youtu.be/Nblyu-qQlrM',cover:'rocknacional.png'},
+ {id:2,code:'AU',name:'Artistas Urbanos',category:'Música',price:7000,count:'+200 diseños',desc:'Diseños inspirados en la escena urbana.',style:'black',art:'ARTISTAS<br>URBANOS',tag:'Popular',detail:'Una selección de diseños inspirados en artistas de la escena urbana, listos para tus proyectos creativos.',video:'https://youtu.be/j5zgRgf8grs',cover:'artistasurbanos.png'},
+ {id:3,code:'RI',name:'Rock Internacional',category:'Música',price:7000,count:'+400 diseños',desc:'Dos volúmenes para fans del rock mundial.',style:'white',art:'ROCK<br>INTERNACIONAL',tag:'',detail:'Dos volúmenes digitales con diseños inspirados en el rock internacional.',video:'https://youtu.be/JNkUe_7gLe8',cover:'rockinternacional.png'},
+ {id:4,code:'AR',name:'Argentina 2026',category:'Argentina',price:7000,count:'+160 diseños',desc:'Diseños albicelestes para tus prendas.',style:'white',art:'ARGENTINA<br>2026',tag:'Nuevo',detail:'Diseños con temática argentina para personalizar prendas y crear productos propios.',video:'https://youtu.be/vzpi9btoN3Y',cover:'argentina2026.png'},
+ {id:5,code:'ST',name:'Stranger Things',category:'Series y películas',price:4000,count:'+90 diseños',desc:'Diseños inspirados en la serie.',style:'red',art:'STRANGER<br>THINGS',tag:'',detail:'Pack digital inspirado en la estética de Stranger Things, ideal para proyectos de personalización.',video:'',cover:'strangerthingspack.png'},
+ {id:6,code:'AN',name:'Anuel AA',category:'Música',price:6000,count:'12 diseños',desc:'PNG transparente + mockups de regalo.',style:'black',art:'ANUEL<br>AA',tag:'Incluye regalo',detail:'Pack digital de Anuel AA con PNG transparente y mockups de regalo.',video:'',cover:'anuelaapack.png'},
+ {id:7,code:'OC',name:'Omar Courtz',category:'Música',price:6000,count:'Pack digital',desc:'Diseños preparados para personalizar.',style:'red',art:'OMAR<br>COURTZ',tag:'',detail:'Diseños de Omar Courtz preparados para personalizar prendas y promocionar tus creaciones.',video:'',cover:'omarcourtzpack.png'},
+ {id:8,code:'AT',name:'Autos',category:'Otros',price:10000,count:'Pack digital',desc:'Diseños para amantes del mundo motor.',style:'white',art:'AUTO<br>CULTURE',tag:'',detail:'Pack digital para amantes de los autos y la cultura motor.',video:'',cover:'autospack.png'},
+ {id:9,code:'BTS',name:'BTS',category:'Música',price:7000,count:'Pack digital',desc:'Diseños de la famosa banda de KPOP.',style:'white',art:'BTS',tag:'ANTES: $12000',detail:'Pack de diseños profesionales ideales para fans de BTS.',video:'',cover:'packbts.png'},
+ {id:10,code:'IS',name:'Indio Solari',category:'Música',price:5000,count:'Pack digital',desc:'Diseños del historico cantante de rock nacional.',style:'white',art:'INDIO<br>SOLARI',tag:'NUEVO',detail:'Pack de diseños profesionales ideales para fans de Los Redondos, del Indio Solari y las bandas en las que estuvo.',video:'https://youtu.be/u8zUFPPuU1U',cover:'packindio.png'},
+ {id:11,code:'BB',name:'Bad Bunny',category:'Música',price:7000,count:'Pack digital',desc:'Diseños profesionales de el.',style:'white',art:'BAD<br>BUNNY',tag:'',detail:'Pack de diseños profesionales ideales para fans de EL.',video:'',cover:'badbunny.png'},
+ {id:12,code:'SV',name:'San Valentin',category:'Otros',price:7000,count:'Pack digital',desc:'Diseños profesionales para parejas.',style:'white',art:'SAN<br>VALENTÍN',tag:'',detail:'Pack de diseños profesionales ideales para parejas <3.',video:'',cover:'sanvalentin.png'}
 ];
 
-function pickMessage(score){
-  const band = MESSAGE_BANDS.find(b => score >= b.min && score <= b.max) || MESSAGE_BANDS[2];
-  const phrase = band.phrases[Math.floor(Math.random()*band.phrases.length)];
-  return { emoji: band.emoji, phrase };
-}
+/* ============================ UTILIDADES ============================ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const px=(...a)=>{try{window.fbq&&fbq(...a)}catch(e){}};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),RM.matches?0:320)},2200)}
+const designsOf=p=>parseInt(String(p.count).replace(/\D/g,''))||0;
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+const watch=()=>$$('[data-reveal]:not(.in)').forEach(n=>io?io.observe(n):n.classList.add('in'));
 
-function goFinal(){
-  playWhoosh();
-  const score = computeScore();
-  show('screen-final');
-  drawGauge(score);
-  const emojiEl = document.getElementById('final-emoji');
-  const phraseEl = document.getElementById('final-phrase');
+/* ============================ LOGO ============================ */
+(function(){const s=$('#brandSlot');if(!CONFIG.logo){s.remove();return}s.innerHTML=`<img src="${esc(CONFIG.logo)}" alt="Stukickers" decoding="async">`;s.querySelector('img').onerror=()=>s.remove()})();
 
-  const { emoji, phrase } = pickMessage(score);
-  emojiEl.textContent = emoji;
-  phraseEl.textContent = phrase;
-  launchConfetti();
-}
+/* ============================ VIDEO ============================ */
+function videoHTML(u){if(!u)return null;let m;
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/))u='https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0';
+  else if(m=u.match(/vimeo\.com\/(\d+)/))u='https://player.vimeo.com/video/'+m[1];
+  else if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))u='https://drive.google.com/file/d/'+m[1]+'/preview';
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`;
+  return`<iframe src="${esc(u)}" title="Video del pack" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
 
-function drawGauge(score){
-  const canvas = document.getElementById('gauge-canvas');
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0,0,w,h);
-  const cx = w/2, cy = h-10, r = 90;
+/* ============================ LISTA ============================ */
+const selected=new Set();
+const cover=p=>`<div class="art ${p.style}"><div class="art-label">${p.art}</div>${p.cover?`<img src="${esc(p.cover)}" alt="Portada del pack ${esc(p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}</div>`;
+function renderList(){
+  $('#list').innerHTML=packs.map((p,i)=>`<li class="pk" data-id="${p.id}" data-reveal style="--d:${(i%5)*50}ms">
+    <button class="pk-h" aria-expanded="false" aria-controls="b${p.id}"><span class="pk-cover">${cover(p)}</span><span class="pk-t"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span><small>Tocá para ver el contenido</small></span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+    <div class="pk-body" id="b${p.id}"><div class="pk-in"><div>
+      <span class="cnt">${/\d/.test(p.count)?`<b>${esc(p.count.replace(/\s*diseños/i,''))}</b>diseños`:`<b>Pack digital</b>cantidad a confirmar por WhatsApp`}</span>
+      <p class="pk-d">${esc(p.detail||p.desc)}</p>
+      <div class="vframe" data-vid></div>
+    </div></div></div>
+    <div class="pk-act"><button class="btn ghost pick" aria-pressed="false" aria-label="Elegir ${esc(p.name)}"><i></i><span>Elegir</span></button><button class="btn buy">COMPRAR AHORA</button></div>
+  </li>`).join('');watch()}
 
-  function arc(startDeg,endDeg,color){
-    ctx.beginPath();
-    ctx.arc(cx,cy,r, Math.PI + startDeg*Math.PI/180, Math.PI + endDeg*Math.PI/180);
-    ctx.lineWidth = 18;
-    ctx.strokeStyle = color;
-    ctx.lineCap='round';
-    ctx.stroke();
-  }
-  arc(0,60,'#FF6B6B');
-  arc(60,120,'#FFC857');
-  arc(120,180,'#4ECDC4');
+function toggleOpen(li){const open=!li.classList.contains('open');
+  $$('.pk.open').forEach(o=>{if(o!==li)closePk(o)});
+  if(!open){closePk(li);return}
+  li.classList.add('open');li.querySelector('.pk-h').setAttribute('aria-expanded','true');
+  const p=packs.find(x=>x.id==li.dataset.id),box=li.querySelector('[data-vid]');
+  box.innerHTML=videoHTML(p.video)||'<div class="vph">Video próximamente</div>';
+  px('track','ViewContent',{content_name:p.name,content_ids:[String(p.id)],content_type:'product',value:p.price,currency:'ARS'})}
+function closePk(li){li.classList.remove('open');li.querySelector('.pk-h').setAttribute('aria-expanded','false');const b=li.querySelector('[data-vid]');if(b)b.innerHTML=''}
 
-  const angle = Math.PI + (score/100)*Math.PI;
-  const nx = cx + Math.cos(angle)*(r-26);
-  const ny = cy + Math.sin(angle)*(r-26);
-  ctx.beginPath();
-  ctx.moveTo(cx,cy);
-  ctx.lineTo(nx,ny);
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#F7F1E8';
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx,cy,7,0,Math.PI*2);
-  ctx.fillStyle = '#F7F1E8';
-  ctx.fill();
+function toggleSel(id,btn){const p=packs.find(x=>x.id==id),on=!selected.has(p.id);on?selected.add(p.id):selected.delete(p.id);
+  const li=btn.closest('.pk');li.classList.toggle('sel',on);btn.setAttribute('aria-pressed',on);btn.querySelector('i').textContent=on?'✓':'';btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  if(on)px('track','AddToCart',{content_name:p.name,content_ids:[String(p.id)],content_type:'product',value:p.price,currency:'ARS'});
+  syncBar()}
+function syncBar(){const l=packs.filter(p=>selected.has(p.id)),t=l.reduce((s,p)=>s+p.price,0);
+  $('#cbN').textContent=l.length+(l.length===1?' pack elegido':' packs elegidos');$('#cbT').textContent='Total: '+money(t);
+  $('#cartbar').classList.toggle('show',l.length>0);document.body.classList.toggle('has-bar',l.length>0)}
 
-  ctx.font = "700 13px 'Plus Jakarta Sans'";
-  ctx.fillStyle = '#C9BFE0';
-  ctx.textAlign='center';
-  ctx.fillText('tu recorrido', cx, cy+24);
-}
+/* Mensaje para WhatsApp (mismo formato que la tienda: lo lee ManyChat) */
+function buy(list,src){if(!list.length)return;
+  const t=list.reduce((s,p)=>s+p.price,0),d=list.reduce((s,p)=>s+designsOf(p),0);
+  const msg=['CARRITOWEB:',...list.map(p=>'['+(p.code||'?')+'] '+p.name),'cantidad a pagar: '+money(t),'cantidad de diseños por adquirir: '+d.toLocaleString('es-AR')+'+','','Quedo a la espera del alias!'].join('\n');
+  px('track','Lead',{content_name:list.map(p=>p.name).join(', '),value:t,currency:'ARS'});
+  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener')}
 
-function launchConfetti(){
-  const colors = ['#FF6B6B','#FFC857','#4ECDC4','#F7F1E8'];
-  for(let i=0;i<40;i++){
-    const el = document.createElement('div');
-    el.className = 'confetti-piece';
-    el.style.left = Math.random()*100+'vw';
-    el.style.background = colors[Math.floor(Math.random()*colors.length)];
-    el.style.animationDuration = (2.5+Math.random()*2)+'s';
-    el.style.opacity = 0.7+Math.random()*0.3;
-    document.body.appendChild(el);
-    setTimeout(()=>el.remove(), 5000);
-  }
-}
+$('#list').addEventListener('click',e=>{const li=e.target.closest('.pk');if(!li)return;
+  if(e.target.closest('.pk-h'))return toggleOpen(li);
+  const pick=e.target.closest('.pick');if(pick)return toggleSel(li.dataset.id,pick);
+  if(e.target.closest('.buy'))buy([packs.find(x=>x.id==li.dataset.id)],'pack')});
+$('#cbBuy').addEventListener('click',()=>buy(packs.filter(p=>selected.has(p.id)),'barra'));
+$('#cbClear').addEventListener('click',()=>{selected.clear();$$('.pk.sel').forEach(li=>{li.classList.remove('sel');const b=li.querySelector('.pick');b.setAttribute('aria-pressed','false');b.querySelector('i').textContent=''});syncBar();toast('Selección vaciada')});
 
-function restartSurvey(){
-  state.qIndex = 0;
-  state.answers = {};
-  show('screen-intro');
-}
+/* ============================ REDES ============================ */
+const svgi=p=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const ICONS={
+  instagram:svgi('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'),
+  tiktok:svgi('<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>'),
+  facebook:svgi('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+  youtube:svgi('<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.9 4 12 4 12 4s-6.900 0-8.600.4a2.800 2.800 0 0 0-1.900 2A29 29 0 0 0 1 11.800a29 29 0 0 0 .5 5.300 2.800 2.800 0 0 0 1.900 2c1.700.4 8.600.4 8.600.4s6.900 0 8.600-.4a2.800 2.800 0 0 0 2-2 29 29 0 0 0 .4-5.300 29 29 0 0 0-.5-5.400z"/><path d="m9.800 15 5.700-3.200L9.800 8.500z"/>'),
+  x:svgi('<path d="M4 4l16 16M20 4L4 20"/>'),
+  whatsapp:svgi('<path d="M21 11.500a8.400 8.400 0 0 1-12.400 7.400L3 20.500l1.700-5.300A8.400 8.400 0 1 1 21 11.500z"/>'),
+  link:svgi('<path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/>')};
+function redesInit(){const box=$('#redesList');
+  box.innerHTML=SOCIALS.map(s=>{const u=s.url==='auto'?'https://wa.me/'+CONFIG.whatsapp:s.url;return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${ICONS[s.type]||ICONS.link}<span>${esc(s.name)}</span></a>`:''}).join('');
+  if(!box.children.length)$('#redes').hidden=true}
 
-function openAdminLogin(){ document.getElementById('admin-login-modal').classList.add('active'); }
-function closeModal(id){ document.getElementById(id).classList.remove('active'); }
-
-function tryAdminLogin(){
-  const val = document.getElementById('admin-pass-input').value;
-  const err = document.getElementById('admin-err');
-  if(val === CONFIG.adminPassword){
-    err.style.display='none';
-    document.getElementById('admin-pass-input').value='';
-    closeModal('admin-login-modal');
-    document.getElementById('admin-panel-modal').classList.add('active');
-    loadAdminPanel();
-    renderErrorLog();
-  } else {
-    err.style.display='block';
-  }
-}
-
-function adminAllowResubmit(){
-  localStorage.removeItem('esi_submitted');
-  state.qIndex = 0;
-  state.answers = {};
-  alert('Listo. Este dispositivo ya puede volver a responder la encuesta desde el inicio.');
-  closeModal('admin-panel-modal');
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen-device').classList.add('active');
-}
-
-function renderErrorLog(){
-  const box = document.getElementById('admin-error-log');
-  let log = [];
-  try{ log = JSON.parse(localStorage.getItem('esi_error_log')||'[]'); }catch(e){}
-  if(log.length === 0){
-    box.innerHTML = '<p style="color:var(--ink-faint);">Sin errores registrados en este dispositivo. 🎉</p>';
-    return;
-  }
-  box.innerHTML = log.slice().reverse().map(entry=>{
-    const d = new Date(entry.ts);
-    return `<div style="border-bottom:1px solid rgba(255,255,255,.06); padding:6px 0;">
-      <b style="color:var(--coral);">${entry.context}</b> · <span style="color:var(--ink-faint);">${d.toLocaleString('es-AR')}</span><br>
-      ${entry.message}
-    </div>`;
-  }).join('');
-}
-
-function clearErrorLog(){
-  localStorage.removeItem('esi_error_log');
-  renderErrorLog();
-}
-
-async function loadAdminPanel(){
-  document.getElementById('admin-loader').style.display='flex';
-  document.getElementById('admin-table-wrap').style.display='none';
-  const warnBox = document.getElementById('admin-cloud-warning');
-  warnBox.style.display = 'none';
-
-  let cloud = [];
-  let cloudError = null;
-  if(firebaseReady && db){
-    try{
-      const snap = await db.collection(CONFIG.firestoreCollection).orderBy('timestamp','desc').get();
-      snap.forEach(doc=>cloud.push(doc.data()));
-    }catch(e){
-      cloudError = e;
-      logError('admin-firestore-read', e);
-      console.warn("No se pudo leer Firebase (revisá las reglas de Firestore):", e);
-    }
-  } else if(firebaseInitError){
-    cloudError = firebaseInitError;
-  }
-  const all = mergeWithLocalBackup(cloud);
-  window.__adminData = all;
-
-  document.getElementById('admin-loader').style.display='none';
-  document.getElementById('admin-stats').innerHTML = `
-    <div class="stat-pill"><b>${all.length}</b><span>respuestas totales</span></div>
-    <div class="stat-pill"><b>${cloud.length}</b><span>en Firebase</span></div>
-    <div class="stat-pill"><b>${all.length-cloud.length}</b><span>solo locales</span></div>
-  `;
-  if(cloudError){
-    warnBox.style.display = 'block';
-    warnBox.textContent = '⚠ No se pudo conectar con Firebase (' + (cloudError.message||cloudError) + '). Mostrando solo las respuestas guardadas en este navegador. Revisá las reglas de Firestore y la config de firebaseConfig.';
-  }
-
-  const cols = ['timestamp', ...QUESTIONS.map(q=>q.id)];
-  let thead = '<tr>' + cols.map(c=>`<th>${c}</th>`).join('') + '</tr>';
-  let rows = all.map(r=>{
-    return '<tr>' + cols.map(c=>{
-      let v = r[c];
-      if(Array.isArray(v)) v = v.join(', ');
-      return `<td>${v ?? '—'}</td>`;
-    }).join('') + '</tr>';
-  }).join('');
-  document.getElementById('admin-table').innerHTML = thead + rows;
-  document.getElementById('admin-table-wrap').style.display='block';
-}
-
-function exportCSV(){
-  const all = window.__adminData || [];
-  if(all.length===0){ alert('Todavía no hay respuestas para exportar.'); return; }
-  const cols = ['timestamp', ...QUESTIONS.map(q=>q.id)];
-  let csv = cols.join(',') + '\n';
-  all.forEach(r=>{
-    csv += cols.map(c=>{
-      let v = r[c];
-      if(Array.isArray(v)) v = v.join(' | ');
-      v = (v===undefined||v===null) ? '' : String(v).replace(/"/g,'""');
-      return `"${v}"`;
-    }).join(',') + '\n';
-  });
-  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'respuestas_esi.csv';
-  a.click();
-  URL.revokeObjectURL(url);
-}
+renderList();redesInit();
 </script>
 </body>
 </html>
